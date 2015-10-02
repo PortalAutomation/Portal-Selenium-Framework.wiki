@@ -30,15 +30,29 @@ The first task is to identify a suitable store to serve as your test data.  This
 
 1.  Create a Visual Studio C# Project (Class Library)
 
-2.  Use NuGet Package Manager or other means to install reference for NUnit 2.6.3 or higher.
+2.  Use NuGet Package Manager or other means to install reference for NUnit 2.6.3.
 
 3.  Add references to CCWebUIAuto, ClickSeleniumFramework, and CommonUtilities (build artifacts created by above framework repositories).
 
 4.  Create folders for your page objects (i.e. PageObjects or IRBStore), your test cases (i.e. TestCases), and helper classes for miscellaneous purposes (i.e. Helpers)
 
-5.  Add AutoConfig.xml found under Portal-Selenium-Framework to this project.  
+5.  Add AutoConfig.xml found under Portal-Selenium-Framework to this project.    
 
-6.  Edit the xml file with value for which browser you will be using in Browser.  Valid values are Firefox, Chrome.  IE is valid, but not supported at the moment.
+Edit autoconfig.xml to specify a browser, the site URL to test, and the location of debug log files to be generated in.  An example:
+
+````xml
+<?xml version="1.0" encoding="utf-8" ?>
+<autoConfig>
+  <Browser>Firefox</Browser>
+  <WebServer>http://irb-deploy/automation2</WebServer>
+  <DebugLogLocation>C:\TempLogs</DebugLogLocation>
+</autoConfig>
+````
+
+
+6.  Valid values for browser are Firefox, Chrome.  Firefox is a safe choice to begin with.   IE is not supported at the moment.  If using Chrome, you will need the ChromeDriver:  https://sites.google.com/a/chromium.org/chromedriver/downloads
+
+    Note:  Due to numerous updates from browser vendors, it is a good practice to stop automatic updates to stay        with a known version that works with your version of webdriver.  Update your test stack after you have tested the    latest browser updates with your version of Selenium webdriver.
 
 7.  Specify the site under test in WebServer.  Use the fully qualified URL.
 
@@ -49,15 +63,55 @@ The first task is to identify a suitable store to serve as your test data.  This
 10.  Add static UserAccount references for user accounts that you will be using for testing.  See an example below:
 
 ````C#
-public class Users  
+using CCWebUIAuto.Helpers;
+
+namespace IRBAutomation.IRBStore
 {
-        public static readonly UserAccount Admin = new UserAccount("administrator", "1234");  
-        public static readonly UserAccount Pi = new UserAccount("pi", "1234");  
-        public static readonly UserAccount Irbd = new UserAccount("irbd", "1234");  
-        public static readonly UserAccount Comm4 = new UserAccount("comm4", "1234");  
-        public static readonly UserAccount Irbc = new UserAccount("irbc", "1234");  
-        public static readonly UserAccount Irbcomm1 = new UserAccount("irbcomm1", "1234");  
+    public class Users
+    {
+        public static readonly UserAccount Admin = new UserAccount("administrator", "1234");
+        public static readonly UserAccount Pi = new UserAccount("pi", "1234");
+        public static readonly UserAccount Irbd = new UserAccount("irbd", "1234");
+        public static readonly UserAccount Comm4 = new UserAccount("comm4", "1234");
+        public static readonly UserAccount Irbc = new UserAccount("irbc", "1234");
+        public static readonly UserAccount Irbcomm1 = new UserAccount("irbcomm1", "1234");
+    }
 }
 ````
 
-11.  
+11.  Next, write a NUnit test to see if you can log into your site with a specific user, and launch the specified browser.  
+
+Create a public class with an attribute [TestFixture] that inherits from BaseTest found in the Portal Framework.  
+
+Create a public method with the [Test] attribute.
+
+Within this method, add Store.LoginAsUser(Users.Admin) to log into your site.
+
+Add using statements to use NUnit.Framework, the folder which you placed your Users class, and CCWebUIAuto.Helpers.
+
+Here is an example of what this may look like.
+
+````C#
+using CCWebUIAuto.Helpers;
+using NUnit.Framework;
+using TestProj.Helpers;
+
+namespace TestProj
+{
+    [TestFixture]
+    public class TestSuite1 : BaseTest
+    {
+
+        [Test]
+        public void TestABC()
+        {
+            Store.LoginAsUser(Users.Admin);
+        }
+
+    }
+}
+````
+
+12.  If you find Firefox has launched and logged into your site as an admin user, congratulations!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
+
+
