@@ -38,7 +38,7 @@ The first task is to identify a suitable store to serve as your test data.  This
 
 5.  Add AutoConfig.xml found under Portal-Selenium-Framework to this project.    
 
-Edit autoconfig.xml to specify a browser, the site URL to test, and the location of debug log files to be generated in.  An example:
+6.  Edit autoconfig.xml to specify a browser, the site URL to test, and the location of debug log files to be generated in.  Create the debug log directory if necessary.  An example:
 
 ````xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -49,14 +49,11 @@ Edit autoconfig.xml to specify a browser, the site URL to test, and the location
 </autoConfig>
 ````
 
-
-6.  Valid values for browser are Firefox, Chrome.  Firefox is a safe choice to begin with.   IE is not supported at the moment.  If using Chrome, you will need the ChromeDriver:  https://sites.google.com/a/chromium.org/chromedriver/downloads
+7.  Valid values for browser are Firefox, Chrome.  Firefox is a safe choice to begin with.   IE is not supported at the moment.  If using Chrome, you will need the ChromeDriver:  https://sites.google.com/a/chromium.org/chromedriver/downloads
 
     Note:  Due to numerous updates from browser vendors, it is a good practice to stop automatic updates to stay        with a known version that works with your version of webdriver.  Update your test stack after you have tested the    latest browser updates with your version of Selenium webdriver.
 
-7.  Specify the site under test in WebServer.  Use the fully qualified URL.
-
-8.  Specify a valid location for DebugLogLocation.  Create this directory if it does not already exist.
+8.  The configuration file is helpful when deploying your test artifacts to remote systems for test execution, but may be cumbersome to some.  Alternatively, you may also create System environment variables in lieu of using an external configuration file.  Create these system variables and they will override the autoconfig settings:
 
 9.  The first class to add is to store the users you will use in your test automation.  Create a class called Users.cs under your Helpers folder.
 
@@ -81,13 +78,13 @@ namespace IRBAutomation.IRBStore
 
 11.  Next, write a NUnit test to see if you can log into your site with a specific user, and launch the specified browser.  
 
-Create a public class with an attribute [TestFixture] that inherits from BaseTest found in the Portal Framework.  
+12.  Create a public class with an attribute [TestFixture] that inherits from BaseTest found in the Portal Framework.  
 
-Create a public method with the [Test] attribute.
+13.  Create a public method with the [Test] attribute.
 
-Within this method, add Store.LoginAsUser(Users.Admin) to log into your site.
+14.  Within this method, add Store.LoginAsUser(Users.Admin) to log into your site.
 
-Add using statements to use NUnit.Framework, the folder which you placed your Users class, and CCWebUIAuto.Helpers.
+15.  Add using statements to use NUnit.Framework, the folder which you placed your Users class, and CCWebUIAuto.Helpers.
 
 Here is an example of what this may look like.
 
@@ -112,6 +109,6 @@ namespace TestProj
 }
 ````
 
-12.  If you find Firefox has launched and logged into your site as an admin user, congratulations!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
+16.  If you find your browser has launched and logged into your site as an admin user, congratulations!!!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
 
 
