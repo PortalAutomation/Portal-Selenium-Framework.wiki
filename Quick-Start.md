@@ -53,7 +53,13 @@ The first task is to identify a suitable store to serve as your test data.  This
 
     Note:  Due to numerous updates from browser vendors, it is a good practice to stop automatic updates to stay        with a known version that works with your version of webdriver.  Update your test stack after you have tested the    latest browser updates with your version of Selenium webdriver.
 
-8.  The configuration file is helpful when deploying your test artifacts to remote systems for test execution, but may be cumbersome to some.  Alternatively, you may also create System environment variables in lieu of using an external configuration file.  Create these system variables and they will override the autoconfig settings:
+8.  The configuration file is helpful when deploying your test artifacts to remote systems for test execution, but may be cumbersome to some.  Alternatively, you may also create System environment variables in lieu of using an external configuration file.  Create these Windows system environment variables on the relevant PC and they will override the autoconfig settings:
+
+    Browser
+
+    WebServer
+
+    DebugLogLocation  
 
 9.  The first class to add is to store the users you will use in your test automation.  Create a class called Users.cs under your Helpers folder.
 
