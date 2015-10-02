@@ -115,6 +115,6 @@ namespace TestProj
 }
 ````
 
-16.  If you find your browser has launched and logged into your site as an admin user, congratulations!!!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
+*  If you find your browser has launched and logged into your site as an admin user, congratulations!!!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
 
 
