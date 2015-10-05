@@ -90,7 +90,7 @@ namespace IRBAutomation.IRBStore
 
 14.  Within this method, add Store.LoginAsUser(Users.Admin) to log into your site.
 
-15.  Add using statements to use NUnit.Framework, the folder which you placed your Users class, and CCWebUIAuto.Helpers.
+15.  Add using statements to use NUnit.Framework, the folder which you placed your Users class, and PortalSeleniumFramework.Helpers.
 
 Here is an example of what this may look like.
 
