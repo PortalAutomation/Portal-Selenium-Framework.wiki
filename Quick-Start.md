@@ -16,15 +16,15 @@ The first task is to identify a suitable store to serve as your test data.  This
 
 5.  Rebuild the Click-Selenium repository and verify there are no errors.
 
-6.  Open the CCAutomationLibararies project from the Portal-Selenium-Framework repository.
+6.  Open the PortalSeleniumFramework project from the Portal-Selenium-Framework repository.
 
 7.  Use NuGet Package Manager or other means to install packages for Selenium.WebDriver, Selenium.Support, and NUnit.
 
-8.  In CCAutomationLibraries, create another reference to ClickSeleniumFramework.dll which was built from the Click-Selenium project.
+8.  In PortalSeleniumFramework, create another reference to ClickSeleniumFramework.dll which was built from the Click-Selenium project.
 
 9.  Open CommonUtilities.csproj, and build.
 
-10.  Build both CCAutomationLibraries and CommonUtilities projects and verify there are no errors.  You should see output artifacts under shared (..\\..\\shared\).
+10.  Build both PortalSeleniumFrameworkand CommonUtilities projects and verify there are no errors.  You should see output artifacts under shared (..\\..\\shared\).
 
 ## Creating the test automation project
 
@@ -32,7 +32,7 @@ The first task is to identify a suitable store to serve as your test data.  This
 
 2.  Use NuGet Package Manager or other means to install reference for NUnit 2.6.3.
 
-3.  Add references to CCWebUIAuto, ClickSeleniumFramework, and CommonUtilities (build artifacts created by above framework repositories).
+3.  Add references to PortalSeleniumFramework, ClickSeleniumFramework, and CommonUtilities (build artifacts created by above framework repositories).
 
 4.  Create folders for your page objects (i.e. PageObjects or IRBStore), your test cases (i.e. TestCases), and helper classes for miscellaneous purposes (i.e. Helpers)
 
@@ -66,7 +66,7 @@ The first task is to identify a suitable store to serve as your test data.  This
 10.  Add static UserAccount references for user accounts that you will be using for testing.  See an example below:
 
 ````C#
-using CCWebUIAuto.Helpers;
+using PortalSeleniumFramework.Helpers;
 
 namespace IRBAutomation.IRBStore
 {
@@ -95,7 +95,7 @@ namespace IRBAutomation.IRBStore
 Here is an example of what this may look like.
 
 ````C#
-using CCWebUIAuto.Helpers;
+using PortalSeleniumFramework.Helpers;
 using NUnit.Framework;
 using TestProj.Helpers;
 
@@ -115,6 +115,7 @@ namespace TestProj
 }
 ````
 
-*  If you find your browser has launched and logged into your site as an admin user, congratulations!!!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.
+*  If you find your browser has launched and logged into your site as an admin user, congratulations!!!  Your next steps will be to use PortalDriver and Portal Framework page objects to create more robust tests.  See the IRB-Sample-Project repository for ideas on page objects and test case structure:  https://github.com/PortalAutomation/IRB-Sample-Project
+
 
 
